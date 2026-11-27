@@ -29,3 +29,15 @@ after the two fixed gates, the remaining gates must re-read all 9 inputs and the
 Starting from the accepted 180-gate circuit (L_meta_20578): resubstitution, SAT window
 resynthesis with don't-cares, and annealing over the cross cover. Best found: circ_179.json,
 179 gates, verified on all 1024 inputs (not enough for the unit, which needs 170).
+
+## Later additions
+- table32/cgp.c: C neutral-drift gate search (about 500k tries/s). acover.c / acover3.c: C annealing
+  over cross covers (pairs; triples and NOT crosses). gen20579.py: circuit -> Lean proof in the shape
+  of the accepted L_meta_20578 (NOT gates allowed); Lean checked a 179-gate bound in under 2 minutes.
+  All methods plateaued at 179 gates (the unit needs 170).
+- value/: L-meta-9945 (6-input edge function). The true minimum is 9 (w9.json, a verified 9-gate
+  circuit); 8 is UNSAT. cegar_rows.py finds 16 rows that already refute 8 gates, but the LRAT
+  certificate is still ~236 MB (cap 512 KiB). restrict.py: one-variable restrictions reach only 7,
+  so one-gate elimination gives 8, not 9.
+- incidence/: L-meta-18079 (9x12 plane-of-order-3 incidence, 43 gates wanted). The star circuit has
+  44; ~4.2 billion search tries found nothing smaller; the 6-cycle analogue is exactly the star count.
